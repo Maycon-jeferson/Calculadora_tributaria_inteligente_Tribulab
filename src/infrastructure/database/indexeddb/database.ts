@@ -22,6 +22,22 @@ export class TributoLabDatabase extends Dexie {
       simulations: '&id, companyId, name, updatedAt',
       settings: '&key, updatedAt',
     });
+
+    this.version(2)
+      .stores({
+        companies: '&id, name, taxId, taxRegime, updatedAt',
+        calculations: '&id, companyId, type, referencePeriod, createdAt',
+        simulations: '&id, companyId, name, updatedAt',
+        settings: '&key, updatedAt',
+      })
+      .upgrade(async (transaction) => {
+        await transaction
+          .table('companies')
+          .toCollection()
+          .modify((company) => {
+            company.taxRegime ??= 'nao_informado';
+          });
+      });
   }
 }
 

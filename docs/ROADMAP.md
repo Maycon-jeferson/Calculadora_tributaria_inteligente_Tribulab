@@ -38,7 +38,13 @@ Formato JSON versão 1, validação Zod, exportação e importação transaciona
 
 Interface responsiva com sidebar, header e navegação para visão geral, empresas, calculadora, simulador, histórico, configurações e backup. Dashboard usa contagens reais do IndexedDB; empresas, cálculos, simulações, histórico e configurações usam tabelas e estados vazios em vez de exemplos apresentados como dados reais. Páginas de cálculo e simulação informam que os motores ainda não estão habilitados.
 
-## Etapa 5 — Preparação para evolução
+## Etapa 5 — Cadastro de empresas
+
+**Status: concluída.**
+
+Cadastro, edição, pesquisa, listagem, detalhes, validação de CNPJ numérico/alfanumérico, perfil tributário e persistência IndexedDB implementados. Schema v2 migra dados antigos; cálculos e simulações consultam os vínculos por empresa. Exclusão pede confirmação, preserva registros relacionados e os desvincula transacionalmente. Testes de CNPJ, migração e relacionamento incluídos.
+
+## Etapa 6 — Preparação para evolução
 
 Após autorização: revisar acessibilidade, segurança local, documentação para contribuidores e pontos de integração futura com motores oficiais. SQLite permanece fora do escopo até decisão específica.
 

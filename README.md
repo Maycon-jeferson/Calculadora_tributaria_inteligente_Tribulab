@@ -25,6 +25,8 @@ Instale dependências com `npm install` e execute `npm run dev` para iniciar em 
 
 Rotas de interface: `/` (dashboard), `/empresas`, `/calculadora`, `/simulador`, `/historico`, `/configuracoes` e `/backup`. O dashboard exibe contagens lidas do banco local; listas sem registros mostram estados vazios. Os motores tributários e de simulação ainda não produzem cálculos.
 
+O cadastro empresarial permite criar, editar, pesquisar por nome/CNPJ, consultar detalhes com cálculos e simulações vinculados e remover com confirmação. CNPJ é opcional; quando informado, a aplicação valida o dígito verificador numérico ou alfanumérico. O banco IndexedDB está na versão 2 e migra cadastros anteriores para o regime “Não informado”.
+
 Se o Node instalado não estiver no `PATH`, adicione a pasta de instalação ao `PATH` da sessão antes de executar os comandos. No ambiente usado nesta etapa, isso foi necessário porque Node.js estava em `C:\Program Files\nodejs`.
 
 ## Licença

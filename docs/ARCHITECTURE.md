@@ -60,6 +60,10 @@ O schema e a versão corrente estão em `src/infrastructure/database/indexeddb/d
 
 O fluxo inicial de empresas está em `src/modules/companies/company-workspace.tsx`. Ele carrega e grava dados somente após hidratação no cliente, com importação dinâmica do repositório para evitar acessar IndexedDB durante renderização no servidor. O cadastro da empresa cria um identificador novo e não substitui registros existentes.
 
+### Empresas, perfil tributário e CNPJ
+
+O schema IndexedDB versão 2 adiciona o índice `taxRegime` e migra registros existentes para `nao_informado` quando não há regime cadastrado. A busca do repositório cobre razão social e CNPJ. O perfil inicial armazena regime tributário; CNPJ permanece opcional e, quando informado, valida 14 posições numéricas ou alfanuméricas conforme o algoritmo de DV publicado pela Receita Federal/SERPRO. Cálculos e simulações consultam `companyId` pelos seus repositórios. A exclusão confirmada remove a empresa e desvincula os registros relacionados na mesma transação, preservando seus conteúdos.
+
 Os contratos CRUD permanecem agnósticos ao banco: `get`, `list`, `put` e `delete`; Settings usa `key` como chave. Uma implementação SQLite futura poderá cumprir os mesmos contratos. Ela não está incluída nesta etapa.
 
 ## Versionamento, validação e backups

@@ -16,6 +16,7 @@ export interface Repository<T, TKey extends string = string> {
 export interface CompanyRepository {
   get(id: string): Promise<Company | undefined>;
   list(): Promise<Company[]>;
+  search(query: string): Promise<Company[]>;
   put(record: Company): Promise<string>;
   delete(id: string): Promise<void>;
 }
@@ -23,6 +24,7 @@ export interface CompanyRepository {
 export interface CalculationRepository {
   get(id: string): Promise<Calculation | undefined>;
   list(): Promise<Calculation[]>;
+  listByCompanyId(companyId: string): Promise<Calculation[]>;
   put(record: Calculation): Promise<string>;
   delete(id: string): Promise<void>;
 }
@@ -30,6 +32,7 @@ export interface CalculationRepository {
 export interface SimulationRepository {
   get(id: string): Promise<Simulation | undefined>;
   list(): Promise<Simulation[]>;
+  listByCompanyId(companyId: string): Promise<Simulation[]>;
   put(record: Simulation): Promise<string>;
   delete(id: string): Promise<void>;
 }

@@ -40,6 +40,48 @@ export class IndexedDbCompanyRepository
   constructor() {
     super(db.companies);
   }
+
+  async search(query: string): Promise<Company[]> {
+    const normalized = query.trim().toLocaleLowerCase('pt-BR');
+    const cnpjQuery = query
+      .replace(/[^a-z0-9]/gi, '')
+      .toLocaleUpperCase('pt-BR');
+    const companies = await this.list();
+    if (!normalized) return companies;
+    return companies.filter(
+      (company) =>
+        company.name.toLocaleLowerCase('pt-BR').includes(normalized) ||
+        (company.taxId
+          ?.replace(/[^a-z0-9]/gi, '')
+          .toLocaleUpperCase('pt-BR')
+          .includes(cnpjQuery) ??
+          false),
+    );
+  }
+
+  async delete(id: string): Promise<void> {
+    await db.transaction(
+      'rw',
+      db.companies,
+      db.calculations,
+      db.simulations,
+      async () => {
+        await db.calculations
+          .where('companyId')
+          .equals(id)
+          .modify((record) => {
+            delete record.companyId;
+          });
+        await db.simulations
+          .where('companyId')
+          .equals(id)
+          .modify((record) => {
+            delete record.companyId;
+          });
+        await db.companies.delete(id);
+      },
+    );
+  }
 }
 
 export class IndexedDbCalculationRepository
@@ -49,6 +91,10 @@ export class IndexedDbCalculationRepository
   constructor() {
     super(db.calculations);
   }
+
+  listByCompanyId(companyId: string): Promise<Calculation[]> {
+    return db.calculations.where('companyId').equals(companyId).toArray();
+  }
 }
 
 export class IndexedDbSimulationRepository
@@ -57,6 +103,10 @@ export class IndexedDbSimulationRepository
 {
   constructor() {
     super(db.simulations);
+  }
+
+  listByCompanyId(companyId: string): Promise<Simulation[]> {
+    return db.simulations.where('companyId').equals(companyId).toArray();
   }
 }
 

@@ -5,9 +5,13 @@ export interface Company {
   id: string;
   name: string;
   taxId?: string;
+  taxRegime?: TaxRegime;
   createdAt: string;
   updatedAt: string;
 }
+
+export type TaxRegime =
+  'nao_informado' | 'simples_nacional' | 'lucro_presumido' | 'lucro_real';
 
 export interface Calculation {
   id: string;

@@ -5,6 +5,14 @@ const companySchema = z
     id: z.string().min(1),
     name: z.string().min(1),
     taxId: z.string().optional(),
+    taxRegime: z
+      .enum([
+        'nao_informado',
+        'simples_nacional',
+        'lucro_presumido',
+        'lucro_real',
+      ])
+      .optional(),
     createdAt: z.string().min(1),
     updatedAt: z.string().min(1),
   })
