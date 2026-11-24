@@ -71,6 +71,8 @@ Os contratos CRUD permanecem agnósticos ao banco: `get`, `list`, `put` e `delet
 - A política inicial para conflitos será rejeitar a importação conflitante por padrão, sem substituir dados existentes silenciosamente. A interface poderá oferecer opções explícitas posteriormente.
 - Gravar importações em transação e garantir rollback em falha, preservando o estado anterior.
 
+Implementação atual: envelope `format: "tributolab-backup"`, `version: 1`, `exportedAt` e `data` com as quatro coleções. Zod valida o envelope, entidades, JSON armazenável, chaves duplicadas e referências às empresas. `IndexedDbBackupRepository` lê as coleções em transação consistente e restaura com uma única transação; se houver conflito de chave, referência inválida ou falha de gravação, nenhum registro do arquivo é adicionado. A interface `/backup` limita arquivos de entrada a 25 MB.
+
 ## Padrões de produto e domínio
 
 - Interface e mensagens em português brasileiro.

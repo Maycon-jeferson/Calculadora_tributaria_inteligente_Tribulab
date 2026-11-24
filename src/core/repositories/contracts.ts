@@ -4,6 +4,7 @@ import type {
   Setting,
   Simulation,
 } from '../domain/records';
+import type { BackupData } from '../domain/backup';
 
 export interface Repository<T, TKey extends string = string> {
   get(id: TKey): Promise<T | undefined>;
@@ -38,4 +39,9 @@ export interface SettingsRepository {
   list(): Promise<Setting[]>;
   put(setting: Setting): Promise<string>;
   delete(key: string): Promise<void>;
+}
+
+export interface BackupRepository {
+  readAll(): Promise<BackupData>;
+  insertAll(data: BackupData): Promise<void>;
 }

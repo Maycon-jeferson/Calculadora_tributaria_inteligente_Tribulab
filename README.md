@@ -21,7 +21,9 @@ No ambiente inspecionado em 23/11/2026, Node.js 26.13.1 e npm 11.20.0 estão ins
 
 ## Desenvolvimento
 
-Instale dependências com `npm install` e execute `npm run dev` para iniciar em `http://localhost:3000`. A rota `/empresas` permite cadastrar, listar e remover empresas armazenadas no IndexedDB deste navegador. Para validar a versão de produção, execute `npm run build` e `npm run start`. Outros comandos: `npm run typecheck`, `npm run lint`, `npm run format:check` e `npm test`. Os testes verificam a persistência dos repositórios, inclusive ao fechar e reabrir a conexão IndexedDB.
+Instale dependências com `npm install` e execute `npm run dev` para iniciar em `http://localhost:3000`. A rota `/empresas` permite cadastrar, listar e remover empresas armazenadas no IndexedDB deste navegador. A rota `/backup` exporta e restaura um arquivo JSON versionado, validado com Zod; a importação é transacional e rejeita conflitos sem sobrescrever dados. Para validar a versão de produção, execute `npm run build` e `npm run start`. Outros comandos: `npm run typecheck`, `npm run lint`, `npm run format:check` e `npm test`.
+
+Rotas de interface: `/` (dashboard), `/empresas`, `/calculadora`, `/simulador`, `/historico`, `/configuracoes` e `/backup`. O dashboard exibe contagens lidas do banco local; listas sem registros mostram estados vazios. Os motores tributários e de simulação ainda não produzem cálculos.
 
 Se o Node instalado não estiver no `PATH`, adicione a pasta de instalação ao `PATH` da sessão antes de executar os comandos. No ambiente usado nesta etapa, isso foi necessário porque Node.js estava em `C:\Program Files\nodejs`.
 

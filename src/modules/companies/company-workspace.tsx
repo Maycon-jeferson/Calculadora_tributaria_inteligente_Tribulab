@@ -85,6 +85,9 @@ export function CompanyWorkspace() {
   }
 
   async function handleDelete(id: string) {
+    const company = companies.find((record) => record.id === id);
+    if (!company || !window.confirm(`Remover a empresa “${company.name}”?`))
+      return;
     try {
       const { IndexedDbCompanyRepository } =
         await import('@/infrastructure/database/indexeddb/repositories');
@@ -178,33 +181,45 @@ export function CompanyWorkspace() {
               aqui após ser salvo.
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100">
-              {companies.map((company) => (
-                <li
-                  key={company.id}
-                  className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900">
-                      {company.name}
-                    </p>
-                    {company.taxId && (
-                      <p className="mt-1 text-xs text-slate-500">
-                        CNPJ: {company.taxId}
-                      </p>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => void handleDelete(company.id)}
-                    aria-label={`Remover ${company.name}`}
-                    className="flex size-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-rose-700 focus-visible:outline-none"
-                  >
-                    <Trash2 size={16} />
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[440px] border-collapse text-left text-sm">
+                <thead className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                  <tr>
+                    <th scope="col" className="pr-3 pb-3">
+                      Empresa
+                    </th>
+                    <th scope="col" className="pr-3 pb-3">
+                      CNPJ
+                    </th>
+                    <th scope="col" className="pb-3 text-right">
+                      Ações
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {companies.map((company) => (
+                    <tr key={company.id}>
+                      <td className="py-3 pr-3 font-medium text-slate-900">
+                        {company.name}
+                      </td>
+                      <td className="py-3 pr-3 text-slate-600">
+                        {company.taxId || '—'}
+                      </td>
+                      <td className="py-2 text-right">
+                        <button
+                          type="button"
+                          onClick={() => void handleDelete(company.id)}
+                          aria-label={`Remover ${company.name}`}
+                          className="inline-flex size-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-50 hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-rose-700 focus-visible:outline-none"
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </CardContent>
       </Card>

@@ -7,23 +7,46 @@ import {
   Calculator,
   ChartNoAxesCombined,
   Command,
+  History,
   LayoutDashboard,
   LockKeyhole,
+  Settings2,
 } from 'lucide-react';
 
-const futureItems = [
-  { label: 'Cálculos', icon: Calculator },
-  { label: 'Simulações', icon: ChartNoAxesCombined },
-  { label: 'Backups', icon: Archive },
+const navigation = [
+  { href: '/', label: 'Visão geral', icon: LayoutDashboard },
+  { href: '/empresas', label: 'Empresas', icon: Building2 },
+  { href: '/calculadora', label: 'Calculadora', icon: Calculator },
+  { href: '/simulador', label: 'Simulador', icon: ChartNoAxesCombined },
+  { href: '/historico', label: 'Histórico', icon: History },
+  { href: '/configuracoes', label: 'Configurações', icon: Settings2 },
+  { href: '/backup', label: 'Backup', icon: Archive },
 ];
 
-export function AppShell({ children }: { children: ReactNode }) {
+interface AppShellProps {
+  children: ReactNode;
+  activePath: string;
+  title: string;
+}
+
+export function AppShell({ children, activePath, title }: AppShellProps) {
+  function navLinkClass(href: string, mobile = false) {
+    const active = activePath === href;
+    return [
+      'flex shrink-0 items-center gap-2 rounded-xl text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700',
+      mobile ? 'px-3 py-2' : 'h-10 px-3',
+      active
+        ? 'bg-emerald-50 font-semibold text-emerald-900'
+        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950',
+    ].join(' ');
+  }
+
   return (
     <div className="min-h-screen bg-[#f7f8f6] text-slate-900">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-slate-200/80 bg-white px-4 py-5 lg:flex">
         <Link
           href="/"
-          className="mb-10 flex items-center gap-3 px-2"
+          className="mb-9 flex items-center gap-3 px-2"
           aria-label="TributoLab, início"
         >
           <span className="flex size-10 items-center justify-center rounded-xl bg-emerald-800 text-white">
@@ -43,33 +66,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           Workspace
         </p>
         <nav aria-label="Navegação principal" className="space-y-1">
-          <Link
-            href="/"
-            className="flex h-10 items-center gap-3 rounded-xl bg-emerald-50 px-3 text-sm font-semibold text-emerald-900"
-          >
-            <LayoutDashboard size={17} /> Visão geral
-          </Link>
-          <Link
-            href="/empresas"
-            className="flex h-10 items-center gap-3 rounded-xl px-3 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"
-          >
-            <Building2 size={17} /> Empresas
-          </Link>
-          {futureItems.map(({ label, icon: Icon }) => (
-            <div
-              key={label}
-              aria-disabled="true"
-              title="Disponível em uma próxima etapa"
-              className="flex h-10 cursor-not-allowed items-center justify-between rounded-xl px-3 text-sm text-slate-400"
+          {navigation.map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className={navLinkClass(href)}
+              aria-current={activePath === href ? 'page' : undefined}
             >
-              <span className="flex items-center gap-3">
-                <Icon size={17} />
-                {label}
-              </span>
-              <span className="text-[9px] font-semibold tracking-wide uppercase">
-                Em breve
-              </span>
-            </div>
+              <Icon size={17} strokeWidth={1.8} /> {label}
+            </Link>
           ))}
         </nav>
 
@@ -82,29 +87,46 @@ export function AppShell({ children }: { children: ReactNode }) {
             As informações permanecem neste dispositivo.
           </p>
           <Link
-            href="#privacidade"
+            href="/backup"
             className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:text-emerald-950"
           >
-            Saiba mais <ArrowUpRight size={13} />
+            Gerenciar backup <ArrowUpRight size={13} />
           </Link>
         </div>
       </aside>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-10 flex h-[68px] items-center justify-between border-b border-slate-200/80 bg-white/90 px-5 backdrop-blur md:px-8">
+        <header className="sticky top-0 z-10 flex h-[68px] items-center justify-between border-b border-slate-200/80 bg-white/95 px-5 backdrop-blur md:px-8">
           <div className="flex items-center gap-2 text-sm text-slate-500 lg:hidden">
             <Command size={18} className="text-emerald-800" />
             <span className="font-bold text-slate-900">TributoLab</span>
           </div>
           <div className="hidden text-sm text-slate-500 lg:block">
             Workspace <span className="mx-2 text-slate-300">/</span>
-            <span className="font-medium text-slate-800">Visão geral</span>
+            <span className="font-medium text-slate-800">{title}</span>
           </div>
           <div className="flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-900">
-            <LockKeyhole size={13} /> Armazenamento local
+            <LockKeyhole size={13} /> Dados locais
           </div>
         </header>
-        <main className="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
+
+        <nav
+          aria-label="Navegação principal"
+          className="flex gap-1 overflow-x-auto border-b border-slate-200/80 bg-white px-3 py-2 lg:hidden"
+        >
+          {navigation.map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className={navLinkClass(href, true)}
+              aria-current={activePath === href ? 'page' : undefined}
+            >
+              <Icon size={16} strokeWidth={1.8} /> {label}
+            </Link>
+          ))}
+        </nav>
+
+        <main className="mx-auto min-h-[calc(100vh-130px)] max-w-7xl px-5 py-8 md:px-8 md:py-10">
           {children}
         </main>
         <footer className="mx-auto flex max-w-7xl items-center justify-between border-t border-slate-200/80 px-5 py-5 text-xs text-slate-500 md:px-8">

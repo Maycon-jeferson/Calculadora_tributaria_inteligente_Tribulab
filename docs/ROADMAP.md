@@ -28,11 +28,15 @@ Implementados Dexie/IndexedDB versão 1, contratos e implementações dos quatro
 
 ## Etapa 3 — Backup e restauração
 
-Após autorização: definir formato versionado de backup JSON, exportação, validação e importação transacional com conflitos explícitos, sem sobrescrita silenciosa.
+**Status: concluída.**
+
+Formato JSON versão 1, validação Zod, exportação e importação transacional implementados. Testes cobrem exportar, limpar as quatro tabelas e restaurar com integridade, JSON inválido, versão incompatível, referência quebrada e conflito sem sobrescrita. Typecheck, lint, formatação, testes e build passaram.
 
 ## Etapa 4 — Primeiros fluxos de produto
 
-Após autorização: implementar cadastros de empresas e configurações locais, seguidos dos fluxos priorizados de cálculos e simulações, com documentação e validação em cada entrega.
+**Status: concluída.**
+
+Interface responsiva com sidebar, header e navegação para visão geral, empresas, calculadora, simulador, histórico, configurações e backup. Dashboard usa contagens reais do IndexedDB; empresas, cálculos, simulações, histórico e configurações usam tabelas e estados vazios em vez de exemplos apresentados como dados reais. Páginas de cálculo e simulação informam que os motores ainda não estão habilitados.
 
 ## Etapa 5 — Preparação para evolução
 
