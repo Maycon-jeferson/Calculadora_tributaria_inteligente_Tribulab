@@ -5,12 +5,103 @@
 
 @theme inline {
   --font-sans: Arial, Helvetica, sans-serif;
-  --color-background: #f7f8f6;
-  --color-foreground: #0f172a;
-  --color-primary: #065f46;
-  --color-primary-foreground: #ffffff;
-  --color-muted: #f1f5f9;
-  --color-muted-foreground: #64748b;
+  --color-background: var(--app-background);
+  --color-foreground: var(--text-primary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-contrast);
+  --color-muted: var(--surface-muted);
+  --color-muted-foreground: var(--text-muted);
+}
+
+:root,
+[data-theme='claro'] {
+  --app-background: #f7f8f6;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f1f5f9;
+  --surface-subtle: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #065f46;
+  --primary-hover: #064e3b;
+  --primary-soft: #ecfdf5;
+  --primary-contrast: #ffffff;
+  --danger: #be123c;
+  --danger-soft: #fff1f2;
+}
+
+[data-theme='escuro'] {
+  --app-background: #111827;
+  --surface: #1f2937;
+  --surface-elevated: #273244;
+  --surface-muted: #374151;
+  --surface-subtle: #172033;
+  --text-primary: #f8fafc;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --border: #3f4a5a;
+  --primary: #34d399;
+  --primary-hover: #6ee7b7;
+  --primary-soft: #18382f;
+  --primary-contrast: #10251f;
+  --danger: #fb7185;
+  --danger-soft: #4a1f2a;
+}
+
+[data-theme='dracula'] {
+  --app-background: #282a36;
+  --surface: #343746;
+  --surface-elevated: #44475a;
+  --surface-muted: #3b3e4f;
+  --surface-subtle: #21222c;
+  --text-primary: #f8f8f2;
+  --text-secondary: #dcdcf2;
+  --text-muted: #b6b6c9;
+  --border: #6272a4;
+  --primary: #bd93f9;
+  --primary-hover: #caa9ff;
+  --primary-soft: #443861;
+  --primary-contrast: #282a36;
+  --danger: #ff79c6;
+  --danger-soft: #55314b;
+}
+
+[data-theme='gray'] {
+  --app-background: #e7e7e7;
+  --surface: #f7f7f7;
+  --surface-elevated: #ffffff;
+  --surface-muted: #dedede;
+  --surface-subtle: #efefef;
+  --text-primary: #171717;
+  --text-secondary: #404040;
+  --text-muted: #737373;
+  --border: #c9c9c9;
+  --primary: #404040;
+  --primary-hover: #262626;
+  --primary-soft: #dddddd;
+  --primary-contrast: #ffffff;
+  --danger: #525252;
+  --danger-soft: #e5e5e5;
+}
+
+[data-theme='crepusculo'] {
+  --app-background: #241d32;
+  --surface: #342a43;
+  --surface-elevated: #413650;
+  --surface-muted: #493d56;
+  --surface-subtle: #2b2338;
+  --text-primary: #fff7ed;
+  --text-secondary: #f7dcca;
+  --text-muted: #d0b7a8;
+  --border: #66566d;
+  --primary: #f59e69;
+  --primary-hover: #f7b58c;
+  --primary-soft: #5a4038;
+  --primary-contrast: #33261f;
+  --danger: #fb7185;
+  --danger-soft: #55313d;
 }
 
 * {
@@ -21,11 +112,40 @@ html {
 }
 body {
   margin: 0;
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--app-background);
+  color: var(--text-primary);
   font-family: Arial, Helvetica, sans-serif;
 }
 ::selection {
-  background: #d1fae5;
-  color: #064e3b;
+  background: var(--primary-soft);
+  color: var(--text-primary);
+}
+
+[data-theme]:not([data-theme='claro']) .bg-white,
+[data-theme]:not([data-theme='claro']) .bg-\[var\(--surface\)\] {
+  background-color: var(--surface);
+}
+
+[data-theme]:not([data-theme='claro']) .bg-slate-50,
+[data-theme]:not([data-theme='claro']) .bg-slate-100 {
+  background-color: var(--surface-muted);
+}
+
+[data-theme]:not([data-theme='claro']) .text-slate-950,
+[data-theme]:not([data-theme='claro']) .text-slate-900,
+[data-theme]:not([data-theme='claro']) .text-slate-800 {
+  color: var(--text-primary);
+}
+
+[data-theme]:not([data-theme='claro']) .text-slate-700,
+[data-theme]:not([data-theme='claro']) .text-slate-600,
+[data-theme]:not([data-theme='claro']) .text-slate-500,
+[data-theme]:not([data-theme='claro']) .text-slate-400 {
+  color: var(--text-muted);
+}
+
+[data-theme]:not([data-theme='claro']) .border-slate-200,
+[data-theme]:not([data-theme='claro']) .border-slate-100,
+[data-theme]:not([data-theme='claro']) .divide-slate-100 > * + * {
+  border-color: var(--border);
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Calculation, Setting, Simulation } from '@/core/domain/records';
 import { Card, CardContent } from '@/components/ui/card';
@@ -138,7 +139,12 @@ export function LocalRecordPanel({ kind }: { kind: PanelKind }) {
           {data.calculations.map((item) => (
             <tr key={item.id}>
               <td className="px-4 py-3 font-medium text-slate-900">
-                {item.type}
+                <Link
+                  href={`/calculadora/${encodeURIComponent(item.id)}`}
+                  className="hover:text-emerald-800"
+                >
+                  {item.type}
+                </Link>
               </td>
               <td className="px-4 py-3 text-slate-600">
                 {item.referencePeriod}
@@ -184,7 +190,12 @@ export function LocalRecordPanel({ kind }: { kind: PanelKind }) {
           {data.simulations.map((item: Simulation) => (
             <tr key={item.id}>
               <td className="px-4 py-3 font-medium text-slate-900">
-                {item.name}
+                <Link
+                  href={`/simulador/${encodeURIComponent(item.id)}`}
+                  className="hover:text-emerald-800"
+                >
+                  {item.name}
+                </Link>
               </td>
               <td className="px-4 py-3 text-slate-600">
                 {item.companyId ?? 'Sem vínculo'}

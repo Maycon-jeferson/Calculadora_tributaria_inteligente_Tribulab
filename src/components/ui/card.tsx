@@ -5,7 +5,7 @@ function Card({ className, ...props }: React.ComponentProps<'section'>) {
   return (
     <section
       className={cn(
-        'rounded-2xl border border-slate-200 bg-white shadow-sm',
+        'rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm',
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
 function CardTitle({ className, ...props }: React.ComponentProps<'h3'>) {
   return (
     <h3
-      className={cn('font-semibold tracking-tight text-slate-950', className)}
+      className={cn('font-semibold tracking-tight text-[var(--text-primary)]', className)}
       {...props}
     />
   );
@@ -31,7 +31,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<'h3'>) {
 function CardDescription({ className, ...props }: React.ComponentProps<'p'>) {
   return (
     <p
-      className={cn('text-sm leading-6 text-slate-500', className)}
+      className={cn('text-sm leading-6 text-[var(--text-muted)]', className)}
       {...props}
     />
   );

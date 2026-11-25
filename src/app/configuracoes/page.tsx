@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AppShell } from '@/components/layout/app-shell';
 import { PageHeading } from '@/components/shared/page-heading';
 import { LocalRecordPanel } from '@/modules/shared/local-record-panel';
+import { ThemeSelector } from '@/modules/shared/theme-manager';
 
 export const metadata: Metadata = {
   title: 'Configurações',
@@ -20,6 +21,9 @@ export default function SettingsPage() {
         <div className="rounded-2xl border border-slate-200 bg-white p-4">
           <p className="text-xs text-slate-500">Idioma</p>
           <p className="mt-1 text-sm font-semibold">Português brasileiro</p>
+        </div>
+        <div className="mb-6">
+          <ThemeSelector />
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-4">
           <p className="text-xs text-slate-500">Moeda</p>

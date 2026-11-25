@@ -51,3 +51,12 @@ Após autorização: revisar acessibilidade, segurança local, documentação pa
 ## Critério de encerramento de cada etapa
 
 Relatar arquivos criados/modificados, comandos usados, decisões, riscos e pendências; executar testes aplicáveis e build quando o projeto suportar; corrigir falhas encontradas; e parar para aguardar autorização da próxima etapa.
+
+## TODO: funcionalidades pendentes da interface atual
+
+- Criar página completa de edição de cálculos.
+- Criar página completa de edição de simulações.
+- Implementar os motores oficiais de cálculo tributário.
+- Implementar o motor completo de simulações e cenários.
+- Implementar histórico completo de atividades.
+- Implementar filtros e pesquisa avançada de registros.

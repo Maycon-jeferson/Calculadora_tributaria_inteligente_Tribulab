@@ -36,14 +36,14 @@ export function AppShell({ children, activePath, title }: AppShellProps) {
       'flex shrink-0 items-center gap-2 rounded-xl text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700',
       mobile ? 'px-3 py-2' : 'h-10 px-3',
       active
-        ? 'bg-emerald-50 font-semibold text-emerald-900'
-        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-950',
+        ? 'bg-[var(--primary-soft)] font-semibold text-[var(--primary)]'
+        : 'text-[var(--text-secondary)] hover:bg-[var(--surface-muted)] hover:text-[var(--text-primary)]',
     ].join(' ');
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f8f6] text-slate-900">
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-slate-200/80 bg-white px-4 py-5 lg:flex">
+    <div className="min-h-screen bg-[var(--app-background)] text-[var(--text-primary)]">
+      <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-[var(--border)] bg-[var(--surface)] px-4 py-5 lg:flex">
         <Link
           href="/"
           className="mb-9 flex items-center gap-3 px-2"
@@ -78,7 +78,7 @@ export function AppShell({ children, activePath, title }: AppShellProps) {
           ))}
         </nav>
 
-        <div className="mt-auto rounded-2xl bg-slate-50 p-4">
+        <div className="mt-auto rounded-2xl bg-[var(--surface-muted)] p-4">
           <div className="mb-3 flex size-9 items-center justify-center rounded-xl bg-white text-emerald-800 shadow-sm ring-1 ring-slate-200/80">
             <LockKeyhole size={17} />
           </div>
@@ -96,7 +96,7 @@ export function AppShell({ children, activePath, title }: AppShellProps) {
       </aside>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-10 flex h-[68px] items-center justify-between border-b border-slate-200/80 bg-white/95 px-5 backdrop-blur md:px-8">
+        <header className="sticky top-0 z-10 flex h-[68px] items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-5 backdrop-blur md:px-8">
           <div className="flex items-center gap-2 text-sm text-slate-500 lg:hidden">
             <Command size={18} className="text-emerald-800" />
             <span className="font-bold text-slate-900">TributoLab</span>
@@ -112,7 +112,7 @@ export function AppShell({ children, activePath, title }: AppShellProps) {
 
         <nav
           aria-label="Navegação principal"
-          className="flex gap-1 overflow-x-auto border-b border-slate-200/80 bg-white px-3 py-2 lg:hidden"
+          className="flex gap-1 overflow-x-auto border-b border-[var(--border)] bg-[var(--surface)] px-3 py-2 lg:hidden"
         >
           {navigation.map(({ href, label, icon: Icon }) => (
             <Link

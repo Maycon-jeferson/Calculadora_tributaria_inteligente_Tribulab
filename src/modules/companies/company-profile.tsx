@@ -8,6 +8,7 @@ import {
   Calculator,
   ChartNoAxesCombined,
   LoaderCircle,
+  Pencil,
 } from 'lucide-react';
 import type {
   Calculation,
@@ -17,6 +18,7 @@ import type {
 } from '@/core/domain/records';
 import { formatCnpj } from '@/core/validation/cnpj';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { buttonVariants } from '@/components/ui/button';
 
 const regimeLabels: Record<TaxRegime, string> = {
   nao_informado: 'Não informado',
@@ -110,6 +112,13 @@ export function CompanyProfile({ companyId }: { companyId: string }) {
               </p>
             </div>
           </div>
+          <Link
+            href={`/empresas/${encodeURIComponent(company.id)}/editar`}
+            className={buttonVariants({ size: 'sm' })}
+          >
+            <Pencil size={15} />
+            Editar
+          </Link>
         </CardHeader>
         <CardContent className="grid gap-5 border-t border-slate-100 pt-5 sm:grid-cols-2">
           <div>
