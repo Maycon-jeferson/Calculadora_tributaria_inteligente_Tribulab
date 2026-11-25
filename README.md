@@ -13,6 +13,8 @@ Plataforma open source para cálculos, simulações e análise tributária brasi
 
 A fundação do aplicativo Next.js e a persistência local com IndexedDB estão prontas. Consulte [docs/ROADMAP.md](docs/ROADMAP.md) para as etapas propostas e [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para as decisões de arquitetura.
 
+A pesquisa documental dos motores oficiais da RTC está registrada em [docs/OFFICIAL_ENGINES.md](docs/OFFICIAL_ENGINES.md). Adaptadores ainda não foram implementados nem validados em execução; os requisitos de runtime não estão disponíveis no ambiente desta etapa.
+
 ## Requisitos de desenvolvimento
 
 Requisito: Node.js 26 LTS e npm. Dependências exatas são registradas no `package.json` e no lockfile.

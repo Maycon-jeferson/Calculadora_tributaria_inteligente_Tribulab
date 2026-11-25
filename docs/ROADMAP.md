@@ -44,9 +44,13 @@ Interface responsiva com sidebar, header e navegação para visão geral, empres
 
 Cadastro, edição, pesquisa, listagem, detalhes, validação de CNPJ numérico/alfanumérico, perfil tributário e persistência IndexedDB implementados. Schema v2 migra dados antigos; cálculos e simulações consultam os vínculos por empresa. Exclusão pede confirmação, preserva registros relacionados e os desvincula transacionalmente. Testes de CNPJ, migração e relacionamento incluídos.
 
-## Etapa 6 — Preparação para evolução
+## Etapa 6 — Integração com motores oficiais
 
-Após autorização: revisar acessibilidade, segurança local, documentação para contribuidores e pontos de integração futura com motores oficiais. SQLite permanece fora do escopo até decisão específica.
+**Status: pesquisa documental concluída; adaptadores pendentes de validação executável.**
+
+READMEs, releases, dependências e contratos publicados dos motores de Regime Regular, Simples Nacional e DANFSe foram inspecionados. Os runtimes requeridos (Java 25 e Go 1.27) não estão disponíveis no ambiente; por isso, os motores e seus exemplos não foram executados e nenhum adaptador foi apresentado como validado. O arquivo oficial de exemplos do Simples consultado contém uma chamada/payload de Regime Regular, insuficiente para confirmar o contrato do Simples. Consulte [docs/OFFICIAL_ENGINES.md](OFFICIAL_ENGINES.md) para versões, contratos, limitações e o plano para validação.
+
+SQLite permanece fora do escopo até decisão específica.
 
 ## Critério de encerramento de cada etapa
 
